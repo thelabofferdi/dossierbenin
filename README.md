@@ -2,6 +2,8 @@
 
 **Répondre en 10 secondes à « quelles pièces, combien, combien de temps ? » pour les démarches administratives au Bénin.**
 
+**Démo en ligne : https://dossierbenin.vercel.app**
+
 Projet soumis à [Cosmo Hacks 2026](https://cosmohacks.devpost.com) — thème *Tech for Student & Community Life* — deadline **18 janvier 2027, 16:00 CST**.
 
 ## Le problème
