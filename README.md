@@ -24,7 +24,7 @@ avec :
 ## Architecture
 
 ```
-sources.yaml ──► pipeline/crawl.py ──► data/raw/*.md ──► pipeline/extract.py ──► data/fiches.json ──► app/
+sources.yaml ──► pipeline/crawl.py ──► data/raw/*.md ──► pipeline/extract.py ──► data/fiches.json ──► docs/
                    (Firecrawl)            (pages brutes)        (Claude)          (fiches)        (UI web)
 ```
 
@@ -50,8 +50,8 @@ pip install -r requirements.txt
 cp ../.env.example ../.env        # renseigner FIRECRAWL_API_KEY et ANTHROPIC_API_KEY
 python crawl.py                   # -> data/raw/
 python extract.py                 # -> data/fiches.json
-python export_app.py              # -> app/data.js
-# ouvrir app/index.html dans un navigateur
+python export_app.py              # -> docs/data.js
+# ouvrir docs/index.html dans un navigateur
 ```
 
 ## Structure
@@ -63,11 +63,11 @@ dossierbenin/
 ├── pipeline/
 │   ├── crawl.py              Firecrawl : map + scrape -> data/raw
 │   ├── extract.py            Claude : pages -> fiches structurées
-│   └── export_app.py         fiches.json -> app/data.js
+│   └── export_app.py         fiches.json -> docs/data.js
 ├── data/
 │   ├── fiches.json           fiches structurées (sortie)
 │   └── a_verifier.md         file de validation humaine
-├── app/                      UI web statique (français, mobile-first)
+├── docs/                      UI web statique (français, mobile-first)
 └── n8n/                      workflow de rafraîchissement (cron)
 ```
 
