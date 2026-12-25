@@ -3,6 +3,19 @@ import json, os, sys, time, pathlib
 import requests, yaml
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+def load_env():
+    p = ROOT / ".env"
+    if p.exists():
+        for line in p.read_text().splitlines():
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            k, v = line.split("=", 1)
+            os.environ.setdefault(k.strip(), v.strip())
+
+load_env()
+
 API = os.environ.get("FIRECRAWL_API_URL", "https://api.firecrawl.dev/v2")
 KEY = os.environ.get("FIRECRAWL_API_KEY", "")
 H = {"Authorization": f"Bearer {KEY}", "Content-Type": "application/json"}
