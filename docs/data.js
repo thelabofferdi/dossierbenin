@@ -43,7 +43,7 @@ window.DOSSIERDATA = {
       "id": "PS00393",
       "procedure": "Délivrance d'acte de naissance sécurisé",
       "categorie": "État civil",
-      "description": "\\ Acte de naissance PRAN/PEDEC \\ Acte de naissance copie intégrale \\ Acte de naissance par transcription",
+      "description": "Acte de naissance PRAN/PEDEC Acte de naissance copie intégrale Acte de naissance par transcription",
       "pieces": [],
       "cout": {
         "montant": 1000,
