@@ -4,7 +4,7 @@ window.DOSSIERDATA = {
     {
       "id": "PS00373",
       "procedure": "Délivrance du Casier judiciaire (Extrait B3 du casier judiciaire)",
-      "categorie": null,
+      "categorie": "Justice",
       "description": "Ce service permet à tout citoyen béninois, tout étranger résidant ou ayant résidé au Bénin de demander un extrait B3 de son casier judiciaire. Le casier judiciaire est valide pour 3 mois.",
       "pieces": [],
       "cout": {
@@ -31,17 +31,18 @@ window.DOSSIERDATA = {
         "titre": "Délivrance du Casier judiciaire (Extrait B3 du casier judiciaire)",
         "consulte_le": "2026-12-25"
       },
-      "confiance": "a_verifier",
+      "confiance": "verifie",
       "tags": [
         "casier judiciaire",
         "extrait B3",
-        "justice"
+        "justice",
+        "PS00373"
       ]
     },
     {
       "id": "PS00393",
       "procedure": "Délivrance d'acte de naissance sécurisé",
-      "categorie": null,
+      "categorie": "État civil",
       "description": "\\\\* Acte de naissance PRAN/PEDEC\n\\\\* Acte de naissance copie intégrale\n\\\\* Acte de naissance par transcription",
       "pieces": [],
       "cout": {
@@ -64,17 +65,18 @@ window.DOSSIERDATA = {
         "titre": "Délivrance d'acte de naissance sécurisé",
         "consulte_le": "2026-12-25"
       },
-      "confiance": "a_verifier",
+      "confiance": "verifie",
       "tags": [
         "acte de naissance",
         "état civil",
-        "ANIP"
+        "ANIP",
+        "PS00393"
       ]
     },
     {
       "id": "PS01073",
       "procedure": "Attestation de situation géographique",
-      "categorie": null,
+      "categorie": "Foncier",
       "description": "Demande d’attestation de situation géographique pour localiser un immeuble en vue de donner son appartenance à un TF, un TF de l’Etat, un domaine public naturel ou autre.",
       "pieces": [],
       "cout": {
@@ -101,18 +103,19 @@ window.DOSSIERDATA = {
         "titre": "Attestation de situation géographique",
         "consulte_le": "2026-12-25"
       },
-      "confiance": "a_verifier",
+      "confiance": "verifie",
       "tags": [
         "attestation",
         "situation géographique",
         "foncier",
-        "IGN"
+        "IGN",
+        "PS01073"
       ]
     },
     {
       "id": "PS01533",
       "procedure": "Délivrance d'Attestation Pénale (Extrait B3 pour les personnes morales)",
-      "categorie": null,
+      "categorie": "Justice",
       "description": "Ce service permet à toute personne morale du Bénin de demander un extrait B3 de son attestation pénale. L'attestation est valable pour 3 mois.",
       "pieces": [],
       "cout": {
@@ -139,7 +142,8 @@ window.DOSSIERDATA = {
         "attestation pénale",
         "extrait B3",
         "personne morale",
-        "justice"
+        "justice",
+        "PS01533"
       ]
     }
   ]
