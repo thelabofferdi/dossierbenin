@@ -1,14 +1,20 @@
-# Rafraîchissement automatique (n8n)
+# Workflow n8n — DossierBenin refresh
 
-Workflow **« DossierBenin — refresh hebdo »** (n8n Cloud Pro) :
+`dossierbenin-refresh.json` : workflow importable dans n8n (Cloud Pro, instance `dossierbenin`).
 
-1. **Schedule** — chaque lundi 06:00 (Africa/Porto-Novo)
-2. **Execute Command / SSH** ou **HTTP** — lancer `python pipeline/crawl.py && python pipeline/extract.py && python pipeline/export_app.py`
-3. **Compare** — diff de `data/fiches.json` avec la version précédente (nœud Code)
-4. **IF** changement → nœud **HTTP** vers le webhook du dépôt (ou notification e-mail / WhatsApp) avec le résumé des fiches modifiées
-5. **Journal** — écrit la date du dernier rafraîchissement dans `data/last_refresh.txt`
+## Chaîne
 
-Tant que n8n n'est pas activé, lancer le cron équivalent à la main :
-```bash
-cd pipeline && python crawl.py && python extract.py && python export_app.py
 ```
+Schedule (lundi 06:00, Africa/Porto-Novo)
+  → Code « Services à vérifier »        (les 4 IDs de service service-public.bj)
+  → HTTP Request « Firecrawl scrape »   (POST /v2/scrape, markdown)        [env: FIRECRAWL_API_KEY]
+  → Code « Texte brut »                 (filtre les pages non vides)
+  → HTTP Request « Nebius extraction »  (POST /chat/completions, DeepSeek-V4-Pro-0813) [env: NEBIUS_API_KEY]
+  → Code « Fiches JSON »                (parse { fiches: [...] })
+```
+
+## À compléter
+
+1. Dans n8n Cloud : **Environment Variables** → ajouter `FIRECRAWL_API_KEY` et `NEBIUS_API_KEY` (valeurs dans `~/Labs/dossierbenin/.env`).
+2. Après le dernier nœud, brancher une écriture vers `data/fiches.json` : soit GitHub Contents API (PUT `repos/thelabofferdi/dossierbenin/contents/data/fiches.json` avec un token fine-grained), soit un webhook de votre choix.
+3. Importer : n8n → Workflows → *Import from File* → `n8n/dossierbenin-refresh.json`, puis **Active**.

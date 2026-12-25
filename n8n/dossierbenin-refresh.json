@@ -1,0 +1,187 @@
+{
+  "name": "DossierBenin — refresh hebdo",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1,
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 6
+            }
+          ]
+        }
+      },
+      "id": "a1",
+      "name": "Schedule (lundi 06:00)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return ['PS00373','PS00393','PS01073','PS01533'].map(id => ({ url: 'https://www.service-public.bj/public/services/service/' + id, id }));"
+      },
+      "id": "a2",
+      "name": "Services à vérifier",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.firecrawl.dev/v2/scrape",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.FIRECRAWL_API_KEY }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"url\": \"{{ $json.url }}\", \"formats\": [\"markdown\"]}",
+        "options": {}
+      },
+      "id": "a3",
+      "name": "Firecrawl scrape",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return items.map(i => ({ json: { id: i.json.id, url: i.json.url, markdown: (i.json.data && i.json.data.markdown) || '' } })).filter(i => i.json.markdown.length > 200);"
+      },
+      "id": "a4",
+      "name": "Texte brut",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.studio.nebius.ai/v1/chat/completions",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.NEBIUS_API_KEY }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'deepseek-ai/DeepSeek-V4-Pro-0813', temperature: 0.1, messages: [{ role: 'system', content: 'Extracteur rigoureux de procédures administratives béninoises. Réponds uniquement par un JSON valide {\"fiches\":[...]}. N inventer jamais: null ou [] si absent.' }, { role: 'user', content: 'URL: ' + $json.url + '\\n\\n' + $json.markdown }] }) }}",
+        "options": {
+          "timeout": 240000
+        }
+      },
+      "id": "a5",
+      "name": "Nebius extraction",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const out = []; for (const it of items) { const txt = (((it.json.choices || [])[0] || {}).message || {}).content || ''; const m = txt.match(/\\{[\\s\\S]*\\}/); if (!m) continue; try { const d = JSON.parse(m[0]); for (const f of (d.fiches || [])) out.push({ json: f }); } catch (e) {} } return out;"
+      },
+      "id": "a6",
+      "name": "Fiches JSON",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Schedule (lundi 06:00)": {
+      "main": [
+        [
+          {
+            "node": "Services à vérifier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Services à vérifier": {
+      "main": [
+        [
+          {
+            "node": "Firecrawl scrape",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Firecrawl scrape": {
+      "main": [
+        [
+          {
+            "node": "Texte brut",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Texte brut": {
+      "main": [
+        [
+          {
+            "node": "Nebius extraction",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Nebius extraction": {
+      "main": [
+        [
+          {
+            "node": "Fiches JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}
