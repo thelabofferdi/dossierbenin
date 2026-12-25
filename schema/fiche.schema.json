@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fiche DossierBenin",
+  "type": "object",
+  "required": [
+    "id",
+    "procedure",
+    "description",
+    "pieces",
+    "source",
+    "confiance"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "procedure": {
+      "type": "string"
+    },
+    "categorie": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "pieces": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "cout": {
+      "type": "object",
+      "properties": {
+        "montant": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "devise": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "delai": {
+      "type": "object",
+      "properties": {
+        "texte": {
+          "type": "string"
+        },
+        "jours_min": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "jours_max": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    },
+    "lieux": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "etapes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "url",
+        "consulte_le"
+      ],
+      "properties": {
+        "url": {
+          "type": "string"
+        },
+        "titre": {
+          "type": "string"
+        },
+        "consulte_le": {
+          "type": "string"
+        }
+      }
+    },
+    "confiance": {
+      "type": "string",
+      "enum": [
+        "verifie",
+        "a_verifier"
+      ]
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

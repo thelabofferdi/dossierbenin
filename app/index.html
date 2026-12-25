@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DossierBenin — vos démarches, sans la galère</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <div class="brand">Dossier<span>Benin</span></div>
+      <p class="tagline">Quelles pièces, combien, combien de temps — en français clair.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <form id="searchForm" class="search" role="search">
+      <input id="q" type="search" placeholder="Ex. : extrait de naissance, casier judiciaire…" autocomplete="off" aria-label="Votre démarche" />
+      <button type="submit">Chercher</button>
+    </form>
+    <div id="chips" class="chips" aria-label="Démarches courantes"></div>
+    <section id="results" class="results" aria-live="polite"></section>
+    <p id="empty" class="empty" hidden>Aucune fiche pour cette recherche. Essayez « naissance », « casier » ou « résidence ».</p>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>Projet <strong>Cosmo Hacks 2026</strong> · Les fiches affichent leur source et leur date de vérification. Une fiche marquée « à vérifier » n'est pas confirmée : vérifiez auprès du guichet.</p>
+    </div>
+  </footer>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+# Sources officielles à parcourir pour DossierBenin (v1)
+# Chaque source est crawlée par Firecrawl (rendu JS inclus), puis passée à Claude pour extraction.
+sources:
+  - id: service-public
+    name: Service Public Bénin
+    url: https://www.service-public.bj
+    type: portail
+    notes: Portail citoyen — fiches de procédures (pièces, coût, délai, lieu).
+    ensure_keywords: ["naissance", "casier", "passeport", "résidence", "extrait", "acte"]
+  - id: gouv
+    name: Gouvernement de la République du Bénin
+    url: https://gouv.bj
+    type: portail
+    notes: Communiqués et pages officielles des ministères.
+  - id: anip
+    name: ANIP Bénin
+    url: https://anip.bj
+    type: agence
+    notes: Agence Nationale d'Identification et de l'État Civil — actes de naissance, CNI.
+
+# Procédures cibles de la v1 (3 seulement, pour finir avant la deadline)
+procedures:
+  - id: extrait-naissance
+    nom: Extrait d'acte de naissance
+    mots_cles: ["extrait de naissance", "acte de naissance", "mairie", "état civil"]
+  - id: casier-judiciaire
+    nom: Casier judiciaire
+    mots_cles: ["casier judiciaire", "bulletin n°3", "tribunal"]
+  - id: certificat-residence
+    nom: Certificat de résidence
+    mots_cles: ["certificat de résidence", "résidence", "arrondissement", "quartier"]
